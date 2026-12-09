@@ -3,13 +3,12 @@
 name: CI
 
 on:
-  workflow_dispatch:
+  push:
     branches: 
       - feature/ci
 
 jobs:
   frontend:
-      name: Frontend
       runs-on: ubuntu-latest
       steps:
         - name: Checkout code
@@ -31,6 +30,8 @@ jobs:
           working-directory: ./frontend
 
         - name: Run tests
-          run: npm test -- --coverage
+          run: npm run test
           working-directory: ./frontend
+
+
 
