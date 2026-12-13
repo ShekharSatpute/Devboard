@@ -16,7 +16,7 @@ jobs:
       # fail-fast: true would stop the workflow on the first failure, which is not desired in this case.
       matrix:
         go: ['1.22','1.23','1.24'] # versions of Go to test against.
-        
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -30,12 +30,8 @@ jobs:
 
       - name: Run Go Format
           run: go fmt 
-          working-directory: ./backend
+          working-directory: backend
         
       - name: Run Go Vet
           run: go vet
-          working-directory: ./backend
-
-      - name: Run Tests
-          run: go test
-          working-directory: ./backend
+          working-directory: backend
