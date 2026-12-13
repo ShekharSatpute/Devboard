@@ -9,8 +9,7 @@ on:
     #  paths:
     #  - '**'
     #  - '!.github/workflows/**'
-      branches: 
-      - feature/matrix-docker-build
+      branches: [feature/matrix-docker-build]
 
 jobs:
   lint-frontend:
@@ -104,7 +103,7 @@ jobs:
 
 
   deploy:
-      needs: [frontend, backend, build-and-push]
+      needs: [lint-frontend, lint-backend, build-and-push]
       uses: ./.github/workflows/cd.yml
       secrets: inherit  # Pass all secrets from the calling workflow to the called workflow 
 
