@@ -3,7 +3,9 @@
 name: CI
 
 on:
-  push:
+  push: 
+      # Use a path filter to only trigger the workflow when files in the frontend or backend directories change. 
+      # This avoids unnecessary builds for unrelated changes.
       paths:
       - '**'
       - '!.github/workflows/**'
