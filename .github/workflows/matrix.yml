@@ -1,21 +1,20 @@
 # Goal: To install multiple version of go and do linting for mulitiple version
 
-name: Matrix
+name: Go-linter
 
 on:
   workflow_dispatch:
 
 
 jobs:
-  Go-linter:
+  code-format:
     runs-on: ubuntu-latest
+
+
     strategy:
       fail-fast: false  
-      # Fail-fast is set to false so that all versions of Go are tested even if one fails. 
-      # This allows for a comprehensive check across multiple versions.
-      # fail-fast: true would stop the workflow on the first failure, which is not desired in this case.
       matrix:
-        go: ['1.22','1.23','1.24'] # versions of Go to test against.
+        go: ['1.22','1.23','1.24']
 
     steps:
       - name: Checkout code
@@ -29,9 +28,9 @@ jobs:
           cache-dependency-path: 'go.sum'
 
       - name: Run Go Format
-          run: go fmt 
-          working-directory: backend
+        run: go fmt 
+        working-directory: backend
         
       - name: Run Go Vet
-          run: go vet
-          working-directory: backend
+        run: go vet
+        working-directory: backend
