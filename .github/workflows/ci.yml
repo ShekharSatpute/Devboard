@@ -84,5 +84,10 @@ jobs:
             push: true
             tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-be:latest
 
+  deploy:
+      needs: [frontend, backend]
+      uses: ./.github/workflows/cd.yml
+      secrets: inherit  # Pass all secrets from the calling workflow to the called workflow 
+
 
 
