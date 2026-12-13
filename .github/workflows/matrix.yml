@@ -7,7 +7,7 @@ on:
 
 
 jobs:
-  Go-lint:
+  Go-linter:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
