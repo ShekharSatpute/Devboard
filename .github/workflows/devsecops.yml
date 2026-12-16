@@ -1,0 +1,13 @@
+# Goal: To Run full DevSecOps CI pipeline 
+
+name: DevSecOps CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+
+  # Code Stage (with left shifted SAST)
+  code-quality:
+    uses: ./.github/workflows/code-quality.yml
