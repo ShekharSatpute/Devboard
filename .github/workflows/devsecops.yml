@@ -19,3 +19,8 @@ jobs:
   # Dependency Scanning Stage
   dependency-scanning:
     uses: ./.github/workflows/dependency_scan.yml
+
+  # Docker Scan Stage
+  docker-scan:
+    uses: ./.github/workflows/docker-scan.yml
+    
