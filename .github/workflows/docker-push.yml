@@ -16,7 +16,7 @@ jobs:
         - name: Checkout code
           uses: actions/checkout@v7
         
-        # Docker hardened images login
+        
         - name: Docker Hardened Images Login
           uses: docker/login-action@v4
           with:
