@@ -3,20 +3,20 @@
 name: Docker Scan
 
 on: 
-  workflow_call:
+  workflow_call: 
 
 jobs:
   docker-file-lint-and-scan:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false  
-      matrix:
+      matrix: # using matrix to run the same job for both frontend and backend Dockerfiles
         folder: ['frontend', 'backend']
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
       
-      - name: ${{ matrix.folder }} Dockerfile lint
+      - name: ${{ matrix.folder }} Dockerfile lint 
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ${{ matrix.folder }}/Dockerfile
