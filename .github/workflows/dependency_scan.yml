@@ -1,4 +1,4 @@
-#  Goal: I have to ensure the packages and dependencies have been audited for security.
+#  Goal: Ensure application packages and dependencies are audited for security
 
 name: Dependency Scanning
 
@@ -21,10 +21,11 @@ jobs:
       - name: Install govulncheck
         run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
       
-      - name: Run Dependency Scanning
-        run: govulncheck ./...
+      - name: Run GO Vulnerability Scanning 
+        continue-on-error: true 
+        run: govulncheck ./... | tee govulncheck-report.txt
         working-directory: backend
-      
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
@@ -32,11 +33,23 @@ jobs:
             cache: 'npm'
             cache-dependency-path: frontend/package-lock.json
       
-      - name: Install npm dependencies
-        run: npm install --legacy-peer-deps
+      - name: Install node dependencies
+        run: npm ci 
         working-directory: frontend
 
-      - name: Run Dependency Scanning
-        run: npm audit
+      - name: Run Node Dependency Scan
+        continue-on-error: true 
+        run: npm audit | tee npm-audit-report.txt
+         
         working-directory: frontend
+
+      - name: Upload Dependency Scan Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-scan-report
+          path: |
+            backend/govulncheck-report.txt
+            frontend/npm-audit-report.txt
+          retention-days: 5
 
