@@ -3,7 +3,7 @@
 FROM dhi.io/node:24-alpine-dev AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN npm install --legacy-peer-deps
 COPY . .
 RUN npm run build
 
