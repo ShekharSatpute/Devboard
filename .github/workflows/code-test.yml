@@ -1,4 +1,4 @@
-Name: Code Tests
+name: Code Tests
 
 on:
   workflow_call:
