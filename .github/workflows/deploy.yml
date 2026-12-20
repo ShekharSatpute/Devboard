@@ -3,11 +3,11 @@
 name: CD
 
 on:
-  workflow_call:
+  workflow_call: 
 
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: self-hosted # self-hosted runner is used to deploy the containers on the server
 
     steps:
       - name: Code Checkout
